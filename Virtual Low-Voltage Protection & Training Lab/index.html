@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Low-Voltage Protection & Training Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title"><i class="fas fa-bolt"></i> Virtual Low-Voltage Lab</h1>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#circuits">Circuits</a></li>
+                <li><a href="#protections">Protections</a></li>
+                <li><a href="#simulations">Simulations</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Virtual Low-Voltage Protection Lab</h2>
+            <p>Learn about electrical safety, circuit protection, and low-voltage systems through interactive simulations and educational content.</p>
+            <button class="btn-primary" onclick="startTour()">Start Learning</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://via.placeholder.com/600x400/4CAF50/FFFFFF?text=Electrical+Lab" alt="Electrical Lab">
+        </div>
+    </section>
+
+    <section id="circuits" class="section">
+        <h2>Basic Circuits</h2>
+        <div class="circuit-grid">
+            <div class="circuit-card">
+                <h3>Series Circuit</h3>
+                <svg width="200" height="150" viewBox="0 0 200 150">
+                    <circle cx="50" cy="75" r="20" fill="none" stroke="#333" stroke-width="2"/>
+                    <text x="50" y="80" text-anchor="middle" font-size="12">Battery</text>
+                    <line x1="70" y1="75" x2="120" y2="75" stroke="#333" stroke-width="2"/>
+                    <circle cx="120" cy="75" r="15" fill="none" stroke="#333" stroke-width="2"/>
+                    <text x="120" y="80" text-anchor="middle" font-size="12">Resistor</text>
+                    <line x1="135" y1="75" x2="170" y2="75" stroke="#333" stroke-width="2"/>
+                </svg>
+                <p>A series circuit has components connected end-to-end.</p>
+            </div>
+            <div class="circuit-card">
+                <h3>Parallel Circuit</h3>
+                <svg width="200" height="150" viewBox="0 0 200 150">
+                    <circle cx="50" cy="75" r="20" fill="none" stroke="#333" stroke-width="2"/>
+                    <text x="50" y="80" text-anchor="middle" font-size="12">Battery</text>
+                    <line x1="70" y1="75" x2="85" y2="75" stroke="#333" stroke-width="2"/>
+                    <line x1="85" y1="60" x2="85" y2="90" stroke="#333" stroke-width="2"/>
+                    <line x1="85" y1="60" x2="115" y2="60" stroke="#333" stroke-width="2"/>
+                    <circle cx="115" cy="60" r="10" fill="none" stroke="#333" stroke-width="2"/>
+                    <line x1="125" y1="60" x2="140" y2="60" stroke="#333" stroke-width="2"/>
+                    <line x1="85" y1="90" x2="115" y2="90" stroke="#333" stroke-width="2"/>
+                    <circle cx="115" cy="90" r="10" fill="none" stroke="#333" stroke-width="2"/>
+                    <line x1="125" y1="90" x2="140" y2="90" stroke="#333" stroke-width="2"/>
+                    <line x1="140" y1="60" x2="140" y2="90" stroke="#333" stroke-width="2"/>
+                    <line x1="140" y1="75" x2="170" y2="75" stroke="#333" stroke-width="2"/>
+                </svg>
+                <p>Parallel circuits have multiple paths for current flow.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="protections" class="section">
+        <h2>Protection Devices</h2>
+        <div class="protection-grid">
+            <div class="protection-card">
+                <h3>Fuse</h3>
+                <img src="https://via.placeholder.com/150x100/FF5722/FFFFFF?text=Fuse" alt="Fuse">
+                <p>A fuse protects circuits by melting when current exceeds safe levels.</p>
+                <button class="btn-secondary" onclick="simulateFuse()">Simulate Fuse</button>
+                <div id="fuse-result" class="simulation-result"></div>
+            </div>
+            <div class="protection-card">
+                <h3>Circuit Breaker</h3>
+                <img src="https://via.placeholder.com/150x100/2196F3/FFFFFF?text=Circuit+Breaker" alt="Circuit Breaker">
+                <p>Circuit breakers automatically disconnect power when overload occurs.</p>
+                <button class="btn-secondary" onclick="simulateBreaker()">Simulate Breaker</button>
+                <div id="breaker-result" class="simulation-result"></div>
+            </div>
+            <div class="protection-card">
+                <h3>Ground Fault Circuit Interrupter (GFCI)</h3>
+                <img src="https://via.placeholder.com/150x100/4CAF50/FFFFFF?text=GFCI" alt="GFCI">
+                <p>GFCI detects ground faults and trips to prevent electric shock.</p>
+                <button class="btn-secondary" onclick="simulateGFCI()">Simulate GFCI</button>
+                <div id="gfci-result" class="simulation-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulations" class="section">
+        <h2>Interactive Simulations</h2>
+        <div class="simulation-container">
+            <h3>Low-Voltage Circuit Simulator</h3>
+            <canvas id="circuit-canvas" width="600" height="400"></canvas>
+            <div class="controls">
+                <button class="btn-primary" onclick="addComponent('resistor')">Add Resistor</button>
+                <button class="btn-primary" onclick="addComponent('capacitor')">Add Capacitor</button>
+                <button class="btn-primary" onclick="addComponent('inductor')">Add Inductor</button>
+                <button class="btn-secondary" onclick="clearCircuit()">Clear</button>
+                <button class="btn-secondary" onclick="runSimulation()">Run Simulation</button>
+            </div>
+            <div id="simulation-output" class="simulation-result"></div>
+        </div>
+    </section>
+
+    <section id="quiz" class="section">
+        <h2>Knowledge Quiz</h2>
+        <div class="quiz-container">
+            <div id="question-container">
+                <h3 id="question">What is the purpose of a fuse in an electrical circuit?</h3>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(0)">To increase voltage</button>
+                    <button class="option-btn" onclick="checkAnswer(1)">To protect against overcurrent</button>
+                    <button class="option-btn" onclick="checkAnswer(2)">To store electricity</button>
+                    <button class="option-btn" onclick="checkAnswer(3)">To convert AC to DC</button>
+                </div>
+            </div>
+            <div id="result-container" style="display: none;">
+                <h3>Quiz Complete!</h3>
+                <p id="score">Your score: </p>
+                <button class="btn-primary" onclick="restartQuiz()">Restart Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2023 Virtual Low-Voltage Protection & Training Lab. Educational purposes only.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
